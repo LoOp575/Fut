@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUT - Trading Plan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>FUT</span>
+            </div>
+            <small class="version">Trading Plan v1.0</small>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-page="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </li>
+            <li class="nav-item" data-page="strategy">
+                <i class="fas fa-chess"></i>
+                <span>Strategy Builder</span>
+            </li>
+            <li class="nav-item" data-page="risk">
+                <i class="fas fa-shield-alt"></i>
+                <span>Risk Management</span>
+            </li>
+            <li class="nav-item" data-page="journal">
+                <i class="fas fa-book"></i>
+                <span>Trade Journal</span>
+            </li>
+            <li class="nav-item" data-page="checklist">
+                <i class="fas fa-clipboard-check"></i>
+                <span>Pre-Trade Checklist</span>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>Inspired by <a href="https://github.com/nautechsystems/nautilus_trader" target="_blank">NautilusTrader</a></p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <div class="topbar-actions">
+                <span class="market-status" id="marketStatus">
+                    <i class="fas fa-circle"></i> Market Open
+                </span>
+                <button class="btn btn-sm" id="exportBtn" title="Export Data">
+                    <i class="fas fa-download"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <section class="page active" id="page-dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue"><i class="fas fa-chart-bar"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalTrades">0</h3>
+                        <p>Total Trades</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-info">
+                        <h3 id="winRate">0%</h3>
+                        <p>Win Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-purple"><i class="fas fa-balance-scale"></i></div>
+                    <div class="stat-info">
+                        <h3 id="avgRR">0</h3>
+                        <p>Avg Risk:Reward</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange"><i class="fas fa-coins"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalPnL">$0</h3>
+                        <p>Total P&L</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-list"></i> Active Strategies</h3>
+                    </div>
+                    <div class="card-body" id="activeStrategies">
+                        <p class="empty-state">No strategies yet. Go to Strategy Builder to create one.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-history"></i> Recent Trades</h3>
+                    </div>
+                    <div class="card-body" id="recentTrades">
+                        <p class="empty-state">No trades recorded yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategy Builder Page -->
+        <section class="page" id="page-strategy">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-plus-circle"></i> Create Strategy</h3>
+                </div>
+                <div class="card-body">
+                    <form id="strategyForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Strategy Name</label>
+                                <input type="text" id="stratName" placeholder="e.g., Breakout Momentum" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Instrument / Pair</label>
+                                <input type="text" id="stratInstrument" placeholder="e.g., BTC/USDT, EUR/USD, XAUUSD">
+                            </div>
+                            <div class="form-group">
+                                <label>Timeframe</label>
+                                <select id="stratTimeframe">
+                                    <option value="M1">1 Minute</option>
+                                    <option value="M5">5 Minutes</option>
+                                    <option value="M15" selected>15 Minutes</option>
+                                    <option value="M30">30 Minutes</option>
+                                    <option value="H1">1 Hour</option>
+                                    <option value="H4">4 Hours</option>
+                                    <option value="D1">Daily</option>
+                                    <option value="W1">Weekly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Direction</label>
+                                <select id="stratDirection">
+                                    <option value="LONG">Long Only</option>
+                                    <option value="SHORT">Short Only</option>
+                                    <option value="BOTH">Both</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Entry Rules</label>
+                            <textarea id="stratEntry" rows="3" placeholder="Describe your entry conditions...&#10;e.g., Price breaks above resistance + Volume spike + RSI > 50"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Exit Rules</label>
+                            <textarea id="stratExit" rows="3" placeholder="Describe your exit conditions...&#10;e.g., Hit TP at 2R, or trailing stop at 1R"></textarea>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Default Stop Loss (pips/%)</label>
+                                <input type="text" id="stratSL" placeholder="e.g., 20 pips or 2%">
+                            </div>
+                            <div class="form-group">
+                                <label>Default Take Profit (pips/%)</label>
+                                <input type="text" id="stratTP" placeholder="e.g., 40 pips or 4%">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Additional Notes / Filters</label>
+                            <textarea id="stratNotes" rows="2" placeholder="e.g., Only trade during London/NY session, Avoid news events"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Strategy
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-20">
+                <div class="card-header">
+                    <h3><i class="fas fa-list-alt"></i> Saved Strategies</h3>
+                </div>
+                <div class="card-body" id="strategyList">
+                    <p class="empty-state">No strategies saved yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Risk Management Page -->
+        <section class="page" id="page-risk">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-calculator"></i> Position Size Calculator</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Account Balance ($)</label>
+                            <input type="number" id="riskBalance" placeholder="10000" value="10000">
+                        </div>
+                        <div class="form-group">
+                            <label>Risk Per Trade (%)</label>
+                            <input type="number" id="riskPercent" placeholder="1" value="1" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Stop Loss (pips/points)</label>
+                            <input type="number" id="riskSL" placeholder="20" value="20">
+                        </div>
+                        <div class="form-group">
+                            <label>Pip Value ($)</label>
+                            <input type="number" id="riskPipValue" placeholder="10" value="10" step="0.01">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="calcPosition">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                    <div class="result-box mt-20" id="positionResult" style="display:none;">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <span class="result-label">Risk Amount</span>
+                                <span class="result-value" id="riskAmount">$0</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Position Size</span>
+                                <span class="result-value" id="positionSize">0 lots</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Max Loss</span>
+                                <span class="result-value" id="maxLoss">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-20">
+                <div class="card-header">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Risk Rules</h3>
+                </div>
+                <div class="card-body">
+                    <form id="riskRulesForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Max Risk Per Trade (%)</label>
+                                <input type="number" id="maxRiskTrade" value="2" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Max Daily Loss (%)</label>
+                                <input type="number" id="maxDailyLoss" value="5" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Max Open Positions</label>
+                                <input type="number" id="maxPositions" value="3">
+                            </div>
+                            <div class="form-group">
+                                <label>Max Consecutive Losses (Stop Trading)</label>
+                                <input type="number" id="maxConsLoss" value="3">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Risk Rules
+                        </button>
+                    </form>
+                    <div class="risk-rules-display mt-20" id="riskRulesDisplay"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trade Journal Page -->
+        <section class="page" id="page-journal">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-plus"></i> Log Trade</h3>
+                </div>
+                <div class="card-body">
+                    <form id="journalForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="tradeDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Instrument</label>
+                                <input type="text" id="tradeInstrument" placeholder="e.g., BTC/USDT" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Direction</label>
+                                <select id="tradeDirection">
+                                    <option value="LONG">Long</option>
+                                    <option value="SHORT">Short</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Strategy Used</label>
+                                <select id="tradeStrategy">
+                                    <option value="">-- Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Entry Price</label>
+                                <input type="number" id="tradeEntry" step="any" placeholder="0.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Stop Loss</label>
+                                <input type="number" id="tradeSL" step="any" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label>Take Profit</label>
+                                <input type="number" id="tradeTP" step="any" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label>Exit Price</label>
+                                <input type="number" id="tradeExit" step="any" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Position Size</label>
+                                <input type="number" id="tradeSize" step="any" placeholder="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Result</label>
+                                <select id="tradeResult">
+                                    <option value="WIN">Win</option>
+                                    <option value="LOSS">Loss</option>
+                                    <option value="BE">Break Even</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>P&L ($)</label>
+                                <input type="number" id="tradePnL" step="any" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label>R:R Achieved</label>
+                                <input type="number" id="tradeRR" step="0.1" placeholder="2.0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes / Lessons</label>
+                            <textarea id="tradeNotes" rows="2" placeholder="What did you learn from this trade?"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Emotion Before Trade</label>
+                            <div class="emotion-select">
+                                <label class="emotion-option"><input type="radio" name="emotion" value="calm" checked> <span>&#128522; Calm</span></label>
+                                <label class="emotion-option"><input type="radio" name="emotion" value="confident"> <span>&#128170; Confident</span></label>
+                                <label class="emotion-option"><input type="radio" name="emotion" value="anxious"> <span>&#128552; Anxious</span></label>
+                                <label class="emotion-option"><input type="radio" name="emotion" value="fomo"> <span>&#128561; FOMO</span></label>
+                                <label class="emotion-option"><input type="radio" name="emotion" value="revenge"> <span>&#128545; Revenge</span></label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Trade
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-20">
+                <div class="card-header">
+                    <h3><i class="fas fa-table"></i> Trade History</h3>
+                    <button class="btn btn-sm" id="clearJournal" title="Clear All">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive" id="journalTable">
+                        <p class="empty-state">No trades logged yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pre-Trade Checklist Page -->
+        <section class="page" id="page-checklist">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-clipboard-check"></i> Pre-Trade Checklist</h3>
+                    <button class="btn btn-sm" id="resetChecklist">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="checklist" id="checklistItems">
+                        <label class="checklist-item">
+                            <input type="checkbox" data-check="trend">
+                            <span class="checkmark"></span>
+                            <span class="check-text">Have I identified the overall trend? (HTF analysis)</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" data-check="setup">
+                            <span class="checkmark"></span>
+                            <span class="check-text">Does this setup match my strategy rules?</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" data-check="rr">
+                            <span class="checkmark"></span>
+                            <span class="check-text">Is the Risk:Reward at least 1:2?</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" data-check="sl">
+                            <span class="checkmark"></span>
+                            <span class="check-text">Have I defined my Stop Loss level?</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" data-check="tp">
+                            <span class="checkmark"></span>
+                            <span class="check-text">Have I defined my Take Profit level?</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" data-check="size">
+                            <span class="checkmark"></span>
+                            <span class="check-text">Is my position size within risk limits?</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" data-check="news">
+                            <span class="checkmark"></span>
+                            <span class="check-text">Have I checked for upcoming news events?</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" data-check="emotion">
+                            <span class="checkmark"></span>
+                            <span class="check-text">Am I in the right emotional state? (No revenge/FOMO)</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" data-check="maxloss">
+                            <span class="checkmark"></span>
+                            <span class="check-text">Have I NOT exceeded my daily loss limit?</span>
+                        </label>
+                    </div>
+                    <div class="checklist-result mt-20" id="checklistResult">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="checkProgress"></div>
+                        </div>
+                        <p id="checkStatus">0 / 9 items checked</p>
+                    </div>
+                    <button class="btn btn-success mt-20" id="proceedTrade" disabled>
+                        <i class="fas fa-rocket"></i> Ready to Trade!
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
